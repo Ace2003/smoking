@@ -1,0 +1,376 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    text-align: center;
+    padding: 40px;
+}
+
+h1 {
+    color: #e94560;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+}
+
+.pet-container {
+    position: relative;
+    width: 300px;
+    height: 350px;
+    margin: 0 auto 30px;
+}
+
+.man {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.head {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(180deg, #ffdbac 0%, #f5c6a0 100%);
+    border-radius: 50%;
+    position: relative;
+    margin: 0 auto;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.hair {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 130px;
+    height: 60px;
+    background: #2c3e50;
+    border-radius: 60px 60px 0 0;
+    z-index: 2;
+}
+
+.hair::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: -10px;
+    width: 40px;
+    height: 40px;
+    background: #2c3e50;
+    border-radius: 50%;
+}
+
+.hair::after {
+    content: '';
+    position: absolute;
+    top: 30px;
+    right: -10px;
+    width: 40px;
+    height: 40px;
+    background: #2c3e50;
+    border-radius: 50%;
+}
+
+.eyes {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 35px;
+}
+
+.eye {
+    width: 12px;
+    height: 12px;
+    background: #2c3e50;
+    border-radius: 50%;
+    position: relative;
+}
+
+.eye::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.eyebrow {
+    position: absolute;
+    top: -8px;
+    left: -5px;
+    width: 22px;
+    height: 4px;
+    background: #2c3e50;
+    border-radius: 2px;
+    transform: rotate(15deg);
+}
+
+.eyebrow.right {
+    transform: rotate(-15deg);
+    left: auto;
+    right: -5px;
+}
+
+.mouth {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 8px;
+    border: 2px solid #8b4513;
+    border-top: none;
+    border-radius: 0 0 20px 20px;
+    background: transparent;
+}
+
+.body {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(180deg, #34495e 0%, #2c3e50 100%);
+    border-radius: 20px 20px 10px 10px;
+    margin: 10px auto 0;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.arm {
+    position: absolute;
+    top: 20px;
+    width: 30px;
+    height: 60px;
+    background: linear-gradient(180deg, #34495e 0%, #2c3e50 100%);
+    border-radius: 15px;
+    transform-origin: top center;
+}
+
+.arm.left {
+    left: -25px;
+    transform: rotate(-30deg);
+}
+
+.arm.right {
+    right: -25px;
+    transform: rotate(30deg);
+}
+
+.hand {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: #ffdbac;
+    border-radius: 50%;
+}
+
+.cigarette-holder {
+    position: absolute;
+    right: -40px;
+    top: 30px;
+    transform-origin: left center;
+}
+
+.cigarette {
+    width: 60px;
+    height: 8px;
+    background: linear-gradient(90deg, #fff 0%, #fff 70%, #d4a574 70%, #8b4513 100%);
+    border-radius: 4px;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.ash {
+    position: absolute;
+    left: -5px;
+    top: 0;
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(180deg, #95a5a6 0%, #7f8c8d 100%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.ember {
+    position: absolute;
+    left: -8px;
+    top: -2px;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, #ff6b35 0%, #e74c3c 50%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    animation: emberGlow 0.5s ease-in-out infinite alternate;
+    box-shadow: 0 0 10px #ff6b35, 0 0 20px rgba(255, 107, 53, 0.5);
+}
+
+@keyframes emberGlow {
+    0% { transform: scale(0.8); opacity: 0.7; }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+
+.smoke {
+    position: absolute;
+    left: -15px;
+    top: -40px;
+    pointer-events: none;
+}
+
+.smoke-particle {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: radial-gradient(circle, rgba(200, 200, 200, 0.6) 0%, rgba(150, 150, 150, 0.2) 70%, transparent 100%);
+    border-radius: 50%;
+    opacity: 0;
+}
+
+.smoke-particle.active {
+    animation: smokeRise 2s ease-out forwards;
+}
+
+@keyframes smokeRise {
+    0% {
+        opacity: 0;
+        transform: translateY(0) translateX(0) scale(0.5);
+    }
+    20% {
+        opacity: 0.8;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-80px) translateX(30px) scale(2);
+    }
+}
+
+.controls {
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, #e94560 0%, #c73659 100%);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+    font-weight: bold;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(233, 69, 96, 0.6);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+.timer-container {
+    margin-top: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.timer-label {
+    color: #aaa;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.timer-display {
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.progress-container {
+    margin-top: 20px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #e94560 0%, #ff6b35 100%);
+    border-radius: 5px;
+    transition: width 0.1s linear;
+}
+
+.stats {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.status {
+    margin-top: 15px;
+    color: #ff6b35;
+    font-size: 1rem;
+    min-height: 24px;
+}
+
+.man.smoking .arm.right {
+    animation: armMove 1s ease-in-out infinite alternate;
+}
+
+@keyframes armMove {
+    0% { transform: rotate(30deg); }
+    50% { transform: rotate(10deg); }
+    100% { transform: rotate(30deg); }
+}
+
+.man.smoking .ember {
+    opacity: 1;
+}
+
+.man.smoking .ash {
+    opacity: 1;
+}
