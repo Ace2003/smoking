@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>忧郁男神抽烟电子宠物</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #e94560;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+        }
+
+        .pet-container {
+            position: relative;
+            width: 300px;
+            height: 350px;
+            margin: 0 auto 30px;
+        }
+
+        .man {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .head {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(180deg, #ffdbac 0%, #f5c6a0 100%);
+            border-radius: 50%;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .hair {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 130px;
+            height: 60px;
+            background: #2c3e50;
+            border-radius: 60px 60px 0 0;
+            z-index: 2;
+        }
+
+        .hair::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: -10px;
+            width: 40px;
+            height: 40px;
+            background: #2c3e50;
+            border-radius: 50%;
+        }
+
+        .hair::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            right: -10px;
+            width: 40px;
+            height: 40px;
+            background: #2c3e50;
+            border-radius: 50%;
+        }
+
+        .eyes {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 35px;
+        }
+
+        .eye {
+            width: 12px;
+            height: 12px;
+            background: #2c3e50;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .eye::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+        }
+
+        .eyebrow {
+            position: absolute;
+            top: -8px;
+            left: -5px;
+            width: 22px;
+            height: 4px;
+            background: #2c3e50;
+            border-radius: 2px;
+            transform: rotate(15deg);
+        }
+
+        .eyebrow.right {
+            transform: rotate(-15deg);
+            left: auto;
+            right: -5px;
+        }
+
+        .mouth {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 8px;
+            border: 2px solid #8b4513;
+            border-top: none;
+            border-radius: 0 0 20px 20px;
+            background: transparent;
+        }
+
+        .body {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(180deg, #34495e 0%, #2c3e50 100%);
+            border-radius: 20px 20px 10px 10px;
+            margin: 10px auto 0;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .arm {
+            position: absolute;
+            top: 20px;
+            width: 30px;
+            height: 60px;
+            background: linear-gradient(180deg, #34495e 0%, #2c3e50 100%);
+            border-radius: 15px;
+            transform-origin: top center;
+        }
+
+        .arm.left {
+            left: -25px;
+            transform: rotate(-30deg);
+        }
+
+        .arm.right {
+            right: -25px;
+            transform: rotate(30deg);
+        }
+
+        .hand {
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: #ffdbac;
+            border-radius: 50%;
+        }
+
+        .cigarette-holder {
+            position: absolute;
+            right: -40px;
+            top: 30px;
+            transform-origin: left center;
+        }
+
+        .cigarette {
+            width: 60px;
+            height: 8px;
+            background: linear-gradient(90deg, #fff 0%, #fff 70%, #d4a574 70%, #8b4513 100%);
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .ash {
+            position: absolute;
+            left: -5px;
+            top: 0;
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(180deg, #95a5a6 0%, #7f8c8d 100%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .ember {
+            position: absolute;
+            left: -8px;
+            top: -2px;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, #ff6b35 0%, #e74c3c 50%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: emberGlow 0.5s ease-in-out infinite alternate;
+            box-shadow: 0 0 10px #ff6b35, 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+
+        @keyframes emberGlow {
+            0% { transform: scale(0.8); opacity: 0.7; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .smoke {
+            position: absolute;
+            left: -15px;
+            top: -40px;
+            pointer-events: none;
+        }
+
+        .smoke-particle {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, rgba(200, 200, 200, 0.6) 0%, rgba(150, 150, 150, 0.2) 70%, transparent 100%);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .smoke-particle.active {
+            animation: smokeRise 2s ease-out forwards;
+        }
+
+        @keyframes smokeRise {
+            0% {
+                opacity: 0;
+                transform: translateY(0) translateX(0) scale(0.5);
+            }
+            20% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-80px) translateX(30px) scale(2);
+            }
+        }
+
+        .controls {
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #e94560 0%, #c73659 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .timer-container {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .timer-label {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .timer-display {
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .progress-container {
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e94560 0%, #ff6b35 100%);
+            border-radius: 5px;
+            transition: width 0.1s linear;
+        }
+
+        .stats {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            display: block;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .status {
+            margin-top: 15px;
+            color: #ff6b35;
+            font-size: 1rem;
+            min-height: 24px;
+        }
+
+        .man.smoking .arm.right {
+            animation: armMove 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes armMove {
+            0% { transform: rotate(30deg); }
+            50% { transform: rotate(10deg); }
+            100% { transform: rotate(30deg); }
+        }
+
+        .man.smoking .ember {
+            opacity: 1;
+        }
+
+        .man.smoking .ash {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="container">
+        <h1>🚬 忧郁男神抽烟电子宠物</h1>
+        
+        <div class="pet-container">
+            <div class="man" :class="{ smoking: isSmoking }">
+                <div class="head">
+                    <div class="hair"></div>
+                    <div class="eyes">
+                        <div class="eye">
+                            <div class="eyebrow"></div>
+                        </div>
+                        <div class="eye">
+                            <div class="eyebrow right"></div>
+                        </div>
+                    </div>
+                    <div class="mouth"></div>
+                </div>
+                <div class="body">
+                    <div class="arm left">
+                        <div class="hand"></div>
+                    </div>
+                    <div class="arm right">
+                        <div class="hand"></div>
+                    </div>
+                    <div class="cigarette-holder">
+                        <div class="cigarette">
+                            <div class="ash" :style="{ opacity: cigaretteProgress > 10 ? 1 : 0 }"></div>
+                            <div class="ember" :class="{ active: isSmoking }"></div>
+                        </div>
+                        <div class="smoke">
+                            <div v-for="particle in smokeParticles" :key="particle.id" 
+                                 class="smoke-particle" 
+                                 :class="{ active: particle.active }"
+                                 :style="{ left: particle.x + 'px', top: particle.y + 'px' }">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" @click="clickSmoke" :disabled="cigaretteProgress >= 100">
+                {{ cigaretteProgress >= 100 ? '再点一根' : '🚬 抽烟' }}
+            </button>
+        </div>
+
+        <div class="timer-container">
+            <div class="timer-label">当前香烟燃烧时间</div>
+            <div class="timer-display">{{ formatTime(elapsedTime) }}</div>
+            
+            <div class="progress-container">
+                <div class="timer-label">燃烧进度</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" :style="{ width: cigaretteProgress + '%' }"></div>
+                </div>
+            </div>
+
+            <div class="status">{{ statusText }}</div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-value">{{ totalCigarettes }}</span>
+                已抽根数
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">{{ formatTime(totalTime) }}</span>
+                总抽烟时间
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp, ref, onMounted, onUnmounted, computed } = Vue;
+
+        createApp({
+            setup() {
+                const isSmoking = ref(false);
+                const elapsedTime = ref(0);
+                const totalTime = ref(0);
+                const cigaretteProgress = ref(0);
+                const totalCigarettes = ref(0);
+                const smokeParticles = ref([]);
+                const statusText = ref('忧郁的男神正在等待...');
+                
+                let timer = null;
+                let smokeTimer = null;
+                let particleId = 0;
+                const CIGARETTE_DURATION = 30;
+
+                const formatTime = (seconds) => {
+                    const mins = Math.floor(seconds / 60);
+                    const secs = Math.floor(seconds % 60);
+                    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                };
+
+                const addSmokeParticle = () => {
+                    if (!isSmoking.value) return;
+                    
+                    const particle = {
+                        id: particleId++,
+                        x: Math.random() * 40 - 20,
+                        y: -Math.random() * 20 - 10,
+                        active: true
+                    };
+                    
+                    smokeParticles.value.push(particle);
+                    
+                    setTimeout(() => {
+                        smokeParticles.value = smokeParticles.value.filter(p => p.id !== particle.id);
+                    }, 2500);
+                };
+
+                const startSmoking = () => {
+                    if (cigaretteProgress.value >= 100) {
+                        resetCigarette();
+                    }
+                    
+                    isSmoking.value = true;
+                    statusText.value = '忧郁的男神点燃了香烟，烟雾缭绕...';
+                    
+                    if (timer) clearInterval(timer);
+                    
+                    timer = setInterval(() => {
+                        elapsedTime.value += 0.1;
+                        totalTime.value += 0.1;
+                        cigaretteProgress.value = Math.min(100, (elapsedTime.value / CIGARETTE_DURATION) * 100);
+                        
+                        if (cigaretteProgress.value >= 100) {
+                            finishCigarette();
+                        }
+                    }, 100);
+
+                    if (smokeTimer) clearInterval(smokeTimer);
+                    smokeTimer = setInterval(addSmokeParticle, 300);
+                };
+
+                const clickSmoke = () => {
+                    if (cigaretteProgress.value >= 100) {
+                        resetCigarette();
+                        startSmoking();
+                        return;
+                    }
+
+                    if (!isSmoking.value) {
+                        startSmoking();
+                    } else {
+                        const increment = 3;
+                        elapsedTime.value += (increment / 100) * CIGARETTE_DURATION;
+                        cigaretteProgress.value = Math.min(100, cigaretteProgress.value + increment);
+                        statusText.value = '男神猛吸一口，烟燃得更快了...';
+                        
+                        for (let i = 0; i < 3; i++) {
+                            setTimeout(() => addSmokeParticle(), i * 100);
+                        }
+                    }
+                };
+
+                const finishCigarette = () => {
+                    isSmoking.value = false;
+                    if (timer) {
+                        clearInterval(timer);
+                        timer = null;
+                    }
+                    if (smokeTimer) {
+                        clearInterval(smokeTimer);
+                        smokeTimer = null;
+                    }
+                    totalCigarettes.value++;
+                    statusText.value = '一根烟抽完了，男神更加忧郁了...';
+                };
+
+                const resetCigarette = () => {
+                    elapsedTime.value = 0;
+                    cigaretteProgress.value = 0;
+                    smokeParticles.value = [];
+                };
+
+                onUnmounted(() => {
+                    if (timer) clearInterval(timer);
+                    if (smokeTimer) clearInterval(smokeTimer);
+                });
+
+                return {
+                    isSmoking,
+                    elapsedTime,
+                    totalTime,
+                    cigaretteProgress,
+                    totalCigarettes,
+                    smokeParticles,
+                    statusText,
+                    formatTime,
+                    clickSmoke
+                };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
